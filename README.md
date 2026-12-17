@@ -189,7 +189,7 @@ new published release.
 - **PEST_HP** — High-performance computing version.
 - **gwutils** — Groundwater utility programs.
 - **plproc** — Pilot point processor.
-- **GMDSI** — the written Worked Examples and Tutorials from gmdsi.org, with
+- **GMDSI** — the written Worked Examples, Tutorials and PEST Roadmaps, with
   links to their pages, PDFs and download packages (the package contents are
   not indexed), plus transcripts of the GMDSI video lectures.
 
