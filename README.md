@@ -72,7 +72,8 @@ and MODFLOW-USG-Transport (GSI).
 - Direct GitHub links to source, pinned to the indexed commit.
 
 #### search_tutorials
-Tutorials and workflows.
+Tutorials and workflows, including the written GMDSI Worked Examples and
+Tutorials with links to their gmdsi.org page, PDF and download packages.
 - Filters by complexity (beginner / intermediate / advanced).
 - Shows prerequisites and common modifications.
 - Array search inside use cases and implementation tips.
@@ -188,6 +189,9 @@ new published release.
 - **PEST_HP** — High-performance computing version.
 - **gwutils** — Groundwater utility programs.
 - **plproc** — Pilot point processor.
+- **GMDSI** — the written Worked Examples and Tutorials from gmdsi.org, with
+  links to their pages, PDFs and download packages (the package contents are
+  not indexed), plus transcripts of the GMDSI video lectures.
 
 ### Graphical interface
 - **ModelMuse Help** — the USGS ModelMuse HTML Help, indexed page by page with
