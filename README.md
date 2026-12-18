@@ -14,7 +14,7 @@ MODFLOW-AI MCP Server exposes thirteen tools over the [Model Context Protocol](h
 
 ### Key Features
 
-- **Multi-repository search** across MODFLOW 6, MODFLOW-USG, PEST, PEST++, PEST_HP, plproc, gwutils, FloPy, PyEMU, and the ModelMuse Help.
+- **Multi-repository search** across MODFLOW 6, MODFLOW-USG, PEST, PEST++, PEST_HP, plproc, gwutils, GMDSI, FloPy, PyEMU, and the ModelMuse Help.
 - **Source code, not just documentation**: the FloPy and PyEMU Python sources and the Fortran sources of MODFLOW 6 and MODFLOW-USG-Transport (GSI) are indexed and retrievable in full, so an assistant can read what a package actually does rather than what the manual says about it.
 - **Text and semantic search**, each tuned for a specific content type (docs, code, tutorials).
 - **Acronym expansion** for MODFLOW/PEST terms (WEL, RIV, MAW, CHD, DRN, UZF, …).
@@ -62,6 +62,8 @@ Full-text search across documentation, Python modules, and tutorial notebooks.
 - Wildcards (`*`) and boolean operators (`AND` / `OR` / `NOT`).
 - Acronym expansion (`UZF` → Unsaturated Zone Flow).
 - Omit `repository` to search everything.
+- Covers the GMDSI video transcripts (`gmdsi`) and the written GMDSI Worked
+  Examples, Tutorials and PEST Roadmaps (`gmdsi_written`).
 
 #### search_code
 API and module search for FloPy and PyEMU, plus Fortran source for MODFLOW 6
@@ -74,15 +76,19 @@ and MODFLOW-USG-Transport (GSI).
 #### search_tutorials
 Tutorials and workflows, including the written GMDSI Worked Examples and
 Tutorials with links to their gmdsi.org page, PDF and download packages.
+- One result per GMDSI document. Pass its `filepath` to `get_file_content`
+  to read the whole document.
 - Filters by complexity (beginner / intermediate / advanced).
 - Shows prerequisites and common modifications.
 - Array search inside use cases and implementation tips.
 
 #### semantic_search_docs
 Concept-based documentation search using OpenAI embeddings. Best for "how to" and exploratory queries.
+The PEST Roadmaps are found here and in `search_docs`, not in the tutorial tools.
 
 #### semantic_search_tutorials
 Semantic search over tutorials with domain-aware matching (e.g., uncertainty vs. flow modeling).
+Includes the written GMDSI Worked Examples and Tutorials, one result per document.
 
 #### search_modelmuse_help
 Full-text search over the indexed ModelMuse HTML Help.
@@ -96,6 +102,8 @@ Full-text search over the indexed ModelMuse HTML Help.
 Fetch a complete file by exact path. Paginates files over 30 KB.
 - Works for documentation files, Python modules, and Fortran source
   (`.f`, `.for`, `.f90`, `.inc`).
+- For `gmdsi_written`, returns the whole document with its page, PDF and
+  download links.
 
 #### get_modelmuse_help_page
 Fetch an indexed ModelMuse Help page using an exact `href` from `search_modelmuse_help`. Large pages are paginated and can include up to 100 internal links.
@@ -143,6 +151,10 @@ List your links with their expiry and quota use, or delete one to make room.
 **Agent calls**: `search_code` with `query="WEL"`, `repository="mf6"`, then
 `get_file_content` on the returned path
 → The Fortran subroutine itself, read from the indexed release.
+
+**User**: "Is there a GMDSI tutorial on pilot points?"
+**Agent calls**: `search_tutorials` with `query="pilot points"`, `repository="gmdsi_written"`
+→ The GMDSI documents with their gmdsi.org page, PDF and download package.
 
 **User**: "What is MODFLOW AI?"
 **Agent calls**: `get_modflow_ai_info`
